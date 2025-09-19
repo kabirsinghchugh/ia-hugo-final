@@ -1,0 +1,23 @@
+<div class="portfolio-item">
+    <a href="{{ .Permalink }}" class="portfolio-link">
+        {{ if .Params.featured_image }}
+            <div class="portfolio-image">
+                <img src="{{ .Params.featured_image | relURL }}" alt="{{ .Params.featured_image_alt | default .Title }}">
+            </div>
+        {{ end }}
+        <div class="portfolio-content">
+            <h3 class="portfolio-title">{{ .Title }}</h3>
+            {{ if .Summary }}
+                <p class="portfolio-excerpt">{{ .Summary | truncate 100 }}</p>
+            {{ end }}
+            {{ if .Params.portfolio_types }}
+                <div class="portfolio-types">
+                    {{ range .Params.portfolio_types }}
+                        <span class="portfolio-type">{{ . }}</span>
+                    {{ end }}
+                </div>
+            {{ end }}
+        </div>
+    </a>
+</div>
+
